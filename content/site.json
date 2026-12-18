@@ -1,0 +1,167 @@
+{
+  "site": {
+    "name": "Baliram Sah",
+    "role": "Cybersecurity Analyst · VAPT",
+    "availability": "OPEN TO CYBERSECURITY OPPORTUNITIES",
+    "intro": "B.Sc. CSIT graduate focused on vulnerability assessment, penetration testing and practical application security. I enjoy understanding how systems work, validating security weaknesses and communicating clear, actionable fixes.",
+    "about": "I am a cybersecurity enthusiast and B.Sc. CSIT graduate from Central Campus of Technology, Dharan. My work and learning span web application security, network assessments, API testing and security research. I follow a scope-first approach: understand the target, validate the issue, document reproducible evidence and recommend practical remediation.",
+    "location": "Nepal",
+    "email": "baliramsah839@gmail.com",
+    "github": "https://github.com/Baliram-Sah",
+    "tryhackme": "https://tryhackme.com/p/BaliramSah",
+    "linkedin": "",
+    "cv": "",
+    "contactText": "Open to VAPT and cybersecurity opportunities, collaboration and responsible security conversations."
+  },
+  "facts": [
+    {
+      "value": "78.2%",
+      "label": "B.Sc. CSIT · First Division"
+    },
+    {
+      "value": "VAPT",
+      "label": "Primary focus"
+    },
+    {
+      "value": "Nepal",
+      "label": "Based in"
+    }
+  ],
+  "experience": [
+    {
+      "date": "NOV 2025 — FEB 2026",
+      "title": "Cybersecurity Analyst (VAPT) Intern",
+      "org": "Dignep Group Pvt. Ltd.",
+      "description": "Vulnerability assessment and penetration testing activities using Burp Suite, Nmap, Nikto, WhatWeb and FFUF. Documented observations and security findings."
+    },
+    {
+      "date": "JUN — SEP 2026",
+      "title": "Cyber Ready Nepal Program",
+      "org": "Eminence Ways",
+      "description": "Practical learning in network security, application security, information systems audit and CTF exercises."
+    },
+    {
+      "date": "JAN 2025 — JAN 2026",
+      "title": "President · Union of CSIT Students",
+      "org": "Central Campus of Technology, Dharan",
+      "description": "Student leadership and coordination after serving as Founding Vice President."
+    },
+    {
+      "date": "2026",
+      "title": "B.Sc. Computer Science & Information Technology",
+      "org": "Central Campus of Technology, Dharan · Tribhuvan University",
+      "description": "Graduated with 78.2%, First Division."
+    }
+  ],
+  "skills": [
+    {
+      "category": "WEB & API SECURITY",
+      "items": [
+        "Burp Suite",
+        "OWASP Testing",
+        "Postman",
+        "FFUF",
+        "Nuclei",
+        "Nikto",
+        "WPScan"
+      ]
+    },
+    {
+      "category": "NETWORK & RECON",
+      "items": [
+        "Nmap",
+        "Wireshark",
+        "Metasploit",
+        "Gobuster",
+        "NetExec",
+        "WhatWeb",
+        "ProjectDiscovery"
+      ]
+    },
+    {
+      "category": "DEVELOPMENT & SYSTEMS",
+      "items": [
+        "Python",
+        "Bash",
+        "SQL",
+        "Git / GitHub",
+        "Linux",
+        "Windows",
+        "Socket Programming"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "IoT-VScan (SMAP)",
+      "description": "CLI-based Python scanner for IoT/network discovery, TCP/UDP port checks, service banners and HTML/JSON reporting.",
+      "stack": [
+        "Python",
+        "Nmap",
+        "Sockets",
+        "Jinja2"
+      ],
+      "repo": "https://github.com/Baliram-Sah/IoTVScan",
+      "featured": true
+    },
+    {
+      "title": "Pentest Automation Tool",
+      "description": "An evolving scope-aware browser crawler and testing workflow designed to support repeatable security assessments.",
+      "stack": [
+        "Python",
+        "Playwright",
+        "Automation"
+      ],
+      "repo": "https://github.com/Baliram-Sah",
+      "featured": true
+    },
+    {
+      "title": "Security Assessment Labs",
+      "description": "Documented practice across intentionally vulnerable applications and lab environments, with an emphasis on reproducible evidence and remediation.",
+      "stack": [
+        "Burp Suite",
+        "OWASP",
+        "Linux"
+      ],
+      "repo": "https://github.com/Baliram-Sah/Security-Assessment-Reports",
+      "featured": false
+    }
+  ],
+  "reports": [
+    {
+      "title": "OWASP Juice Shop",
+      "category": "WEB APPLICATION VAPT",
+      "summary": "Assessment writeup covering manual and automated testing methodology, evidence, risk context and remediation.",
+      "severity": "LAB REPORT",
+      "url": "https://github.com/Baliram-Sah/Security-Assessment-Reports"
+    },
+    {
+      "title": "SmallMart CTF",
+      "category": "WEB APPLICATION CTF",
+      "summary": "Controlled CTF assessment with documented observations and reproducible validation.",
+      "severity": "CTF WRITEUP",
+      "url": "https://github.com/Baliram-Sah/Security-Assessment-Reports"
+    },
+    {
+      "title": "Metasploitable & Windows Lab",
+      "category": "NETWORK SECURITY",
+      "summary": "Practice assessment of intentionally vulnerable lab systems, focusing on enumeration and validation.",
+      "severity": "LAB REPORT",
+      "url": "https://github.com/Baliram-Sah/Security-Assessment-Reports"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Cyber Ready Nepal Program",
+      "issuer": "Eminence Ways",
+      "date": "Jun–Sep 2026",
+      "url": ""
+    },
+    {
+      "title": "APISec learning pathway",
+      "issuer": "APIsec University",
+      "date": "In progress",
+      "url": "https://www.apisecuniversity.com/"
+    }
+  ]
+}
