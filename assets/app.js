@@ -1,1 +1,164 @@
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const safe=s=>{try{let u=new URL(s,location.href);return ["https:","http:","mailto:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};const box=(c,h)=>{let e=document.createElement("article");e.className=c;e.innerHTML=h;return e};function render(d){let s=d.site||{};document.title=s.name+" | "+s.role;$("#availability").textContent=s.availability;$("#intro").textContent=s.intro;$("#aboutText").textContent=s.about;$("#contactText").textContent=s.contactText;$("#facts").replaceChildren(...(d.facts||[]).map(x=>box("fact",`<b>${esc(x.value)}</b><span>${esc(x.label)}</span>`)));$("#experienceList").replaceChildren(...(d.experience||[]).map(x=>box("timeline-item",`<div class="timeline-date">${esc(x.date)}</div><div><h3>${esc(x.title)}</h3><div class="org">${esc(x.org)}</div><p>${esc(x.description)}</p></div>`)));$("#skillList").replaceChildren(...(d.skills||[]).map(x=>box("skill-box",`<h3>${esc(x.category)}</h3><div class="skill-tags">${(x.items||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`)));$("#projectList").replaceChildren(...(d.projects||[]).filter(x=>x.published!==false).map((x,i)=>box("project",`<div class="project-top"><span>PROJECT / ${i+1}</span><span>↗</span></div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="stack">${(x.stack||[]).map(esc).join(" · ")}</div>${x.repo?`<a href="${esc(safe(x.repo))}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>`:""}`)));$("#reportList").replaceChildren(...(d.reports||[]).filter(x=>x.published!==false).map(x=>box("report",`<div class="project-top"><span>${esc(x.category)}</span><span>↗</span></div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><div class="severity">${esc(x.severity)}</div>${x.url?`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">VIEW REPORT ↗</a>`:""}`)));$("#certList").replaceChildren(...(d.certifications||[]).map(x=>box("credential",`<div><h3>${esc(x.title)}</h3><p>${esc(x.issuer)} · ${esc(x.date)}</p></div>${x.url?`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">VERIFY ↗</a>`:""}`)));let links=[["EMAIL",s.email?"mailto:"+s.email:""],["GITHUB",s.github],["TRYHACKME",s.tryhackme],["LINKEDIN",s.linkedin],["DOWNLOAD CV",s.cv]];$("#socialLinks").replaceChildren(...links.filter(x=>x[1]).map(x=>{let a=box("","");a.innerHTML=esc(x[0])+" ↗";a.href=safe(x[1]);if(!x[1].startsWith("mailto:")){a.target="_blank";a.rel="noopener"}return a}));$("#cvLink").href=s.cv?safe(s.cv):"#contact";$("#year").textContent=new Date().getFullYear()}$("#menu").onclick=()=>$("#navlinks").classList.toggle("open");$("#navlinks").onclick=e=>{if(e.target.closest("a"))$("#navlinks").classList.remove("open")};fetch("content/site.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Content unavailable");return r.json()}).then(render).catch(e=>{$("#intro").textContent="Portfolio content could not be loaded. Please refresh.";console.error(e)});
+const $ = (selector) => document.querySelector(selector);
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
+const safe = (value) => {
+  try {
+    const url = new URL(value, location.href);
+    return ["https:", "http:", "mailto:"].includes(url.protocol)
+      ? url.href
+      : "#";
+  } catch {
+    return "#";
+  }
+};
+
+const box = (className, html) => {
+  const element = document.createElement("article");
+  element.className = className;
+  element.innerHTML = html;
+  return element;
+};
+
+function render(data) {
+  const site = data.site || {};
+
+  document.title = `${site.name || "Portfolio"} | ${site.role || "Cybersecurity"}`;
+
+  $("#availability").textContent = site.availability || "";
+  $("#intro").textContent = site.intro || "";
+  $("#aboutText").textContent = site.about || "";
+  $("#contactText").textContent = site.contactText || "";
+
+  $("#facts").replaceChildren(
+    ...(data.facts || []).map(item =>
+      box("fact", `<b>${esc(item.value)}</b><span>${esc(item.label)}</span>`)
+    )
+  );
+
+  $("#experienceList").replaceChildren(
+    ...(data.experience || []).map(item =>
+      box("timeline-item", `
+        <div class="timeline-date">${esc(item.date)}</div>
+        <div>
+          <h3>${esc(item.title)}</h3>
+          <div class="org">${esc(item.org)}</div>
+          <p>${esc(item.description)}</p>
+        </div>
+      `)
+    )
+  );
+
+  $("#skillList").replaceChildren(
+    ...(data.skills || []).map(item =>
+      box("skill-box", `
+        <h3>${esc(item.category)}</h3>
+        <div class="skill-tags">
+          ${(item.items || []).map(skill =>
+            `<span class="tag">${esc(skill)}</span>`
+          ).join("")}
+        </div>
+      `)
+    )
+  );
+
+  $("#projectList").replaceChildren(
+    ...(data.projects || [])
+      .filter(item => item.published !== false)
+      .map((item, index) =>
+        box("project", `
+          <div class="project-top">
+            <span>PROJECT / ${index + 1}</span><span>↗</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.description)}</p>
+          <div class="stack">${(item.stack || []).map(esc).join(" · ")}</div>
+          ${item.repo
+            ? `<a href="${esc(safe(item.repo))}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>`
+            : ""}
+        `)
+      )
+  );
+
+  $("#reportList").replaceChildren(
+    ...(data.reports || [])
+      .filter(item => item.published !== false)
+      .map(item =>
+        box("report", `
+          <div class="project-top">
+            <span>${esc(item.category)}</span><span>↗</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.summary)}</p>
+          <div class="severity">${esc(item.severity)}</div>
+          ${item.url
+            ? `<a href="${esc(safe(item.url))}" target="_blank" rel="noopener">VIEW REPORT ↗</a>`
+            : ""}
+        `)
+      )
+  );
+
+  $("#certList").replaceChildren(
+    ...(data.certifications || []).map(item =>
+      box("credential", `
+        <div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.issuer)} · ${esc(item.date)}</p>
+        </div>
+        ${item.url
+          ? `<a href="${esc(safe(item.url))}" target="_blank" rel="noopener">VERIFY ↗</a>`
+          : ""}
+      `)
+    )
+  );
+
+  const links = [
+    ["EMAIL", site.email ? `mailto:${site.email}` : ""],
+    ["GITHUB", site.github],
+    ["TRYHACKME", site.tryhackme],
+    ["LINKEDIN", site.linkedin],
+    ["DOWNLOAD CV", site.cv]
+  ];
+
+  const socialElements = links
+    .filter(([, url]) => url)
+    .map(([label, url]) => {
+      const anchor = document.createElement("a");
+      anchor.textContent = `${label} ↗`;
+      anchor.href = safe(url);
+
+      if (!url.startsWith("mailto:")) {
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+      }
+
+      return anchor;
+    });
+
+  $("#socialLinks").replaceChildren(...socialElements);
+  $("#year").textContent = new Date().getFullYear();
+}
+
+fetch("content/site.json", { cache: "no-store" })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error(`Content request failed: HTTP ${response.status}`);
+    }
+    return response.json();
+  })
+  .then(data => {
+    render(data);
+    console.log("Portfolio content loaded successfully.");
+  })
+  .catch(error => {
+    console.error("Portfolio loading error:", error);
+    $("#intro").textContent =
+      "Portfolio content could not be loaded. Please refresh.";
+  });
